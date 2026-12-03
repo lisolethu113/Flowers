@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f2eb">
+    <meta name="description" content="A bouquet of roses, arranged just for you.">
+    <title>A Bouquet, Just for You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <main>
+      <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome__content">
+          <p class="eyebrow">A little something, just for you</p>
+          <div class="bud-wrap" aria-hidden="true">
+            <svg class="bud" viewBox="0 0 180 230" role="presentation">
+              <path class="bud__stem" d="M90 208 C92 161 89 119 92 75"/>
+              <path class="bud__leaf bud__leaf--left" d="M90 163 C55 155 43 171 51 185 C65 190 82 178 90 163Z"/>
+              <path class="bud__leaf bud__leaf--right" d="M91 141 C124 128 138 141 134 155 C123 164 104 154 91 141Z"/>
+              <path class="bud__outer" d="M90 105 C55 93 55 54 74 34 C83 43 88 57 90 72 C94 48 107 34 117 32 C134 62 124 94 90 105Z"/>
+              <path class="bud__inner" d="M90 102 C74 82 77 52 88 35 C99 54 101 81 90 102Z"/>
+            </svg>
+          </div>
+          <h1 id="welcome-title">Someone has a little<br class="desktop-break"> bouquet waiting just for you<span class="period">.</span></h1>
+          <p class="welcome__subtitle">And it's filled with something special.</p>
+          <button class="bloom-button" id="start-button" type="button">
+            <span>Tap to bloom</span><span class="button-flower" aria-hidden="true">✿</span>
+          </button>
+          <p class="welcome__footnote">Take a little breath. This is yours.</p>
+        </div>
+        <span class="corner-note" aria-hidden="true">arranged with love · 01</span>
+      </section>
+
+      <section class="bouquet-screen" id="bouquet-screen" aria-labelledby="bouquet-title" hidden>
+        <header class="bouquet__header">
+          <p class="eyebrow">Picked and wrapped with love</p>
+          <h2 id="bouquet-title">A bouquet just for <em>you.</em></h2>
+        </header>
+        <div class="bouquet-stage" id="bouquet-stage" role="img" aria-label="A hand-tied bouquet of nine red and burgundy roses, wrapped in blush paper and tied with a ribbon">
+          <svg class="bouquet-art" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="paper-outer" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8e8e0"/>
+                <stop offset=".48" stop-color="#edcec8"/>
+                <stop offset="1" stop-color="#d9b2b0"/>
+              </linearGradient>
+              <linearGradient id="paper-inner" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff9f1"/>
+                <stop offset=".58" stop-color="#f8e6df"/>
+                <stop offset="1" stop-color="#e7c9c4"/>
+              </linearGradient>
+              <linearGradient id="ribbon-satin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a33b50"/>
+                <stop offset=".48" stop-color="#76283d"/>
+                <stop offset="1" stop-color="#501a2d"/>
+              </linearGradient>
+              <linearGradient id="gold-edge" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#b88b61"/>
+                <stop offset=".5" stop-color="#ead3a5"/>
+                <stop offset="1" stop-color="#a97a53"/>
+              </linearGradient>
+              <linearGradient id="leaf-green" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#9daf7c"/>
+                <stop offset=".55" stop-color="#6f895f"/>
+                <stop offset="1" stop-color="#4f6c4a"/>
+              </linearGradient>
+            </defs>
+            <g class="bouquet-wrapper">
+              <path class="wrapper-shadow" d="M92 214 Q300 279 508 214 L378 453 Q300 493 222 453Z"/>
+              <path class="wrapper-paper wrapper-paper--back" d="M92 209 Q300 273 508 209 L382 445 Q300 480 218 445Z"/>
+              <path class="wrapper-paper wrapper-paper--front" d="M154 214 Q300 253 446 214 L366 430 Q300 462 234 430Z"/>
+              <path class="wrapper-fold wrapper-fold--left" d="M154 214 Q196 291 234 430 L218 445 L92 209Z"/>
+              <path class="wrapper-fold wrapper-fold--right" d="M446 214 Q404 291 366 430 L382 445 L508 209Z"/>
+              <path class="wrapper-detail" d="M166 222 Q300 258 434 222 M242 426 Q300 453 358 426"/>
+              <path class="wrapper-gold" d="M118 220 Q300 283 482 220 M222 449 Q300 484 378 449"/>
+              <path class="wrapper-seam" d="M177 240 Q205 323 230 405 M423 240 Q395 323 370 405"/>
+            </g>
+            <g class="bouquet-stems" id="bouquet-stems"></g>
+            <g class="bouquet-foliage" id="bouquet-foliage"></g>
+            <g class="bouquet-ribbon">
+              <path class="ribbon-loop" d="M300 364 C257 326 207 331 217 362 C223 383 269 385 300 370 C331 385 377 383 383 362 C393 331 343 326 300 364Z"/>
+              <path class="ribbon-tail" d="M283 373 C266 393 246 414 232 435 C253 432 270 432 286 443 L306 378Z"/>
+              <path class="ribbon-tail ribbon-tail--right" d="M317 373 C334 393 354 414 368 435 C347 432 330 432 314 443 L294 378Z"/>
+              <path class="ribbon-highlight" d="M225 359 C240 341 266 352 285 367 M315 367 C334 352 360 341 375 359"/>
+              <path class="ribbon-knot" d="M300 352 C316 352 321 362 316 373 C312 383 288 383 284 373 C279 362 284 352 300 352Z"/>
+              <path class="ribbon-knot-highlight" d="M292 358 C288 363 290 369 295 371"/>
+            </g>
+          </svg>
+          <div class="rose-heads" id="rose-heads" aria-hidden="true"></div>
+          <div class="floating-petals" id="floating-petals" aria-hidden="true"></div>
+          <span class="bouquet-heart" aria-hidden="true">♥</span>
+          <span class="bouquet-tag" aria-hidden="true">for you</span>
+        </div>
+        <article class="letter" id="letter" aria-label="A message for you" aria-live="polite">
+          <p class="letter__intro">A little note, from the heart</p>
+          <h3 class="letter__headline">Because you deserve flowers,<br>not just today, but every day.</h3>
+          <div class="letter__body">
+            <p class="letter-line">You mentioned that you love flowers, and I wanted to give you something that would remind you that someone is thinking of you.</p>
+            <p class="letter-line">So here's a little bouquet, made especially for you.</p>
+            <p class="letter-line">If I could, I'd give you a thousand roses. But for now, I hope these remind you how special you are to me. <span class="inline-heart">♥</span></p>
+          </div>
+          <p class="letter__signoff">With love, <em>your favourite person.</em> <span class="inline-heart">♥</span></p>
+          <button class="again-button" id="again-button" type="button">
+            <span aria-hidden="true">↻</span> Bloom again
+          </button>
+        </article>
+        <footer class="bouquet__footer">A little love, tied up in roses.</footer>
+      </section>
+    </main>
+    <div class="screen-reader-only" id="status" role="status" aria-live="polite"></div>
+  </body>
+</html>
